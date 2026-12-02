@@ -1,36 +1,133 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dulces Pétalos
 
-## Getting Started
+A plant catalog web application built with Next.js, React, and TypeScript.
+The project includes a Tailwind CSS design system and an integration with an
+external product API, with contracts validated using Valibot.
 
-First, run the development server:
+## Local development
+
+Requires Node.js 24 and Bun.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install --frozen-lockfile
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create a `.env.local` file at the project root and set the external API origin.
+The development configuration is available in `bruno/environments/dev.yml`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```dotenv
+API_BASE_URL=https://api.example.com
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+bun run dev
+```
 
-## Learn More
+The application runs at `http://localhost:3000`.
 
-To learn more about Next.js, take a look at the following resources:
+## Design system
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Design tokens are defined in [app/globals.css](app/globals.css) using `@theme`.
+Tailwind generates the utility classes used by components.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Category | Definition | Example classes |
+| --- | --- | --- |
+| Colors | Primary, secondary, accent, neutral, error, warning, and success palettes | `bg-primary-100`, `text-accent-600`, `border-neutral-300` |
+| Transparency | Variants at 10% and 50% opacity for each palette | `bg-primary-10`, `bg-success-50` |
+| Headings | Nunito, six styles with predefined font size, line height, and weight | `font-heading text-h1`, `font-heading text-h6` |
+| Body text | DM Sans, four text styles | `font-sans text-b1`, `text-b3` |
+| Spacing | Scale from 4 to 96 px | `p-petal-s`, `gap-petal-m` |
+| Border radius | Scale from 0 to 999 px | `rounded-petal-xs`, `rounded-petal-full` |
+| Borders | Widths from 0 to 12 px | `border-stroke-m`, `border-stroke-l` |
+| Effects | Outer and inset shadows E0–E9 | `shadow-e3`, `inset-shadow-e7` |
 
-## Deploy on Vercel
+Fonts are loaded with `next/font` in [app/layout.tsx](app/layout.tsx).
+Effects are approximations of the visual samples in the design reference.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```tsx
+<article className="rounded-petal-s bg-primary-50 p-petal-s shadow-e2">
+  <h2 className="font-heading text-h4 text-accent-600">Caring for your plants</h2>
+  <p className="font-sans text-b1">Find your next plant.</p>
+</article>
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Contracts and requests
+
+Code is organized by feature under `features/`. Each feature exposes a server
+entry point and defines its own data contracts and repository port.
+
+The following file conventions describe the responsibilities within a feature.
+
+| File pattern | Responsibility |
+| --- | --- |
+| `*.api.ts` | Connects the service to a repository implementation and exports the operations used by pages. |
+| `*.service.ts` | Receives a repository through a factory and exposes application operations. |
+| `*.repository.ts` | Defines the repository port at the feature root. Under `api/`, implements that port by calling the HTTP client, handling endpoint-specific responses, validating external data, and invoking adapters. |
+| `*.dto.ts` | Defines the data contract consumed by the application, its Valibot schema, and its inferred TypeScript type. |
+| `*.endpoints.ts` | Registers relative endpoint paths by key, including templates for path parameters. |
+| `*.response.schema.ts` | Defines the external API response schema and its inferred TypeScript type. |
+| `*.adapter.ts` | Maps validated external data to the application DTO and validates the result. |
+
+API implementations live in subfolders under each feature's `api/` directory.
+Each implementation groups its repository, endpoints, response schemas,
+and adapters. The service depends on the repository port, and `*.api.ts` selects
+the implementation to inject.
+
+The diagram shows the call and data flow. The service depends on the repository
+port, and the implementation fulfills that contract.
+
+```mermaid
+flowchart TD
+    Page["Page"] --> Entry["*.api.ts"]
+    Entry --> Service["*.service.ts"]
+    Service --> Port["Repository port"]
+    Repository["Repository implementation"] -. implements .-> Port
+    Port --> Repository
+    Endpoints["*.endpoints.ts"] --> Repository
+    Repository --> HTTP["Shared HTTP client"]
+    HTTP --> External["External API"]
+    External --> JSON["JSON response"]
+    JSON --> Response["*.response.schema.ts"]
+    Response --> Adapter["*.adapter.ts"]
+    Adapter --> DTO["*.dto.ts validation"]
+    DTO --> Result["DTO returned through repository and service to page"]
+```
+
+A query follows these steps.
+
+1. A page calls an operation exported by `*.api.ts`.
+2. The service delegates to its injected repository.
+3. The repository requests data using the keyed endpoint registry.
+4. The shared HTTP client combines the path with `API_BASE_URL`, resolves and encodes
+   `pathParams`, checks the HTTP status, and reads the JSON.
+5. The response schema validates the received structure using Valibot.
+6. The adapter maps external fields and validates the result against the DTO
+   schema before the repository returns it through the service to the page.
+
+### Validation and errors
+
+Response schemas describe the external data structure. DTO schemas define the
+contract consumed by the application. Types are inferred from these schemas using
+Valibot, and reusable validators live in `utils/`.
+
+The shared HTTP client in `lib/http/` supports optional handling of HTTP 404.
+Requests that represent a missing resource return `null` through the repository,
+allowing the page to call Next.js `notFound()`.
+Other unsuccessful HTTP responses throw an `Error` whose message includes the
+status code. Data that violates a response or DTO contract produces a Valibot
+validation error.
+
+## Tests and checks
+
+```bash
+bun run test
+bun run lint
+bun run build
+```
+
+Vitest covers the HTTP client, path parameter resolution, and the service layer.
+Client tests mock `fetch`, and service tests use an in-memory repository.
+
+The [pr-checks.yml](.github/workflows/pr-checks.yml) workflow installs
+dependencies and runs the tests and ESLint when a PR is opened, reopened, or
+updated.
