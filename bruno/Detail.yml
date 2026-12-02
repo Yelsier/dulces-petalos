@@ -1,6 +1,7 @@
 info:
   name: Detail
   type: http
+  seq: 1
 
 http:
   method: GET
