@@ -12,12 +12,28 @@ Requires Node.js 24 and Bun.
 bun install --frozen-lockfile
 ```
 
-Create a `.env.local` file at the project root and set the external API origin.
+Create a `.env.local` file at the project root and set the external API origin
+and product image directory.
 The development configuration is available in `bruno/environments/dev.yml`.
 
 ```dotenv
 API_BASE_URL=https://api.example.com
+PRODUCT_IMAGE_BASE_URL=https://api.example.com/images/
+SITE_URL=http://localhost:3000
 ```
+
+The image directory configures Next Image's allowed remote paths through the
+server environment variable `PRODUCT_IMAGE_BASE_URL`. Cards use the absolute
+image URL supplied by the API. Restart development or rebuild production after
+changing the allowed image directory.
+
+`SITE_URL` is the public origin used for canonical URLs, Open Graph metadata,
+JSON-LD, `sitemap.xml`, and `robots.txt`. It defaults to `http://localhost:3000`
+for local development. Set it to the real public URL and rebuild before deploying.
+Product metadata and structured data share the catalog's server cache, with
+revalidation after 60 seconds. Structured data includes product prices in EUR
+and breadcrumbs; stock, reviews, and modification dates are omitted because the
+API does not provide them.
 
 ```bash
 bun run dev
