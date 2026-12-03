@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
 import { t } from "@/literals";
@@ -22,7 +23,12 @@ export function ProductCard({
     <article className="relative flex h-full flex-col gap-petal-xs rounded-petal-m bg-neutral-100 p-petal-xs shadow-e1">
       <div className="space-y-petal-2xs">
         <Heading className="font-heading text-h4 wrap-break-word">
-          {name}
+          <Link
+            href={`/products/${encodeURIComponent(product.id)}`}
+            className="after:absolute after:inset-0 after:z-1 after:rounded-petal-m focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent-600"
+          >
+            {name}
+          </Link>
         </Heading>
         <div className="min-h-petal-s">
           {binomial ? (
