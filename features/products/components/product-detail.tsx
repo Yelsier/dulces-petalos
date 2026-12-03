@@ -2,10 +2,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Button } from "@/components/button";
+import { JsonLd } from "@/components/json-ld";
 import { t } from "@/literals";
 import { formatPrice } from "@/utils/format-price";
 
 import { getCachedProduct } from "../product.queries";
+import { getProductStructuredData } from "../product.seo";
 import { ProductDetailImage } from "./product-detail-image";
 
 export async function ProductDetail({
@@ -43,6 +45,7 @@ export async function ProductDetail({
 
   return (
     <>
+      <JsonLd data={getProductStructuredData(product)} />
       <nav aria-label={t("products.detail.breadcrumb")} className="mb-petal-xl">
         <ol role="list" className="flex items-center gap-petal-2xs text-neutral-800">
           <li>

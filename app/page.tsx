@@ -1,8 +1,14 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { ProductCatalog } from "@/features/products/components/product-catalog";
 import { ProductCatalogSkeleton } from "@/features/products/components/product-catalog-skeleton";
 import { t } from "@/literals";
+
+export const metadata: Metadata = {
+  title: t("products.title"),
+  alternates: { canonical: "/" },
+};
 
 export default function Page() {
   return (
