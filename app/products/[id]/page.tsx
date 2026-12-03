@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { ProductDetail } from "@/features/products/components/product-detail";
-import { ProductDetailSkeleton } from "@/features/products/components/product-detail-skeleton";
+import { ProductDetail } from "@/features/products/components/detail/product-detail";
+import { ProductDetailSkeleton } from "@/features/products/components/detail/product-detail-skeleton";
 import { getCachedProduct } from "@/features/products/product.queries";
 import { getProductMetadata } from "@/features/products/product.seo";
 import { t } from "@/literals";

@@ -6,8 +6,8 @@ import { JsonLd } from "@/components/json-ld";
 import { t } from "@/literals";
 import { formatPrice } from "@/utils/format-price";
 
-import { getCachedProduct } from "../product.queries";
-import { getProductStructuredData } from "../product.seo";
+import { getCachedProduct } from "../../product.queries";
+import { getProductStructuredData } from "../../product.seo";
 import { ProductDetailImage } from "./product-detail-image";
 
 export async function ProductDetail({

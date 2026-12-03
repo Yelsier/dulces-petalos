@@ -5,8 +5,8 @@ import { useState } from "react";
 
 import { t } from "@/literals";
 
-import type { ProductDto } from "../product.dto";
-import { getProductImageAlt } from "../utils/product-image-alt";
+import type { ProductDto } from "../../product.dto";
+import { getProductImageAlt } from "../../utils/product-image-alt";
 
 export function ProductDetailImage({
   name,
