@@ -181,7 +181,6 @@
   .petal-button:not(:disabled):not([aria-disabled="true"]):hover {
     background-color: var(--color-accent-500);
     box-shadow: var(--shadow-e2);
-    translate: 0 -2px;
   }
 
   .product-card {
@@ -192,17 +191,26 @@
     background-color: var(--color-neutral-100);
   }
 
-  .product-card:hover .product-card-image {
-    scale: 1.05;
-  }
-
   .product-card:hover .product-card-arrow {
     background-color: var(--color-accent-600);
-    translate: 0 -4px;
   }
 
   .product-card:hover .product-card-arrow-icon {
     filter: invert(1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .petal-button:not(:disabled):not([aria-disabled="true"]):hover {
+      translate: 0 -2px;
+    }
+
+    .product-card:hover .product-card-image {
+      scale: 1.05;
+    }
+
+    .product-card:hover .product-card-arrow {
+      translate: 0 -4px;
+    }
   }
 
   .swatch-checker {

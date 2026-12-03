@@ -21,7 +21,7 @@ export function ProductSearch({
       <label htmlFor={inputId} className="sr-only">
         {t("products.search")}
       </label>
-      <div className="flex h-petal-l items-center gap-petal-2xs rounded-petal-2xs border-stroke-m border-neutral-400 bg-neutral-100 pr-petal-3xs pl-petal-xs focus-within:border-accent-500 focus-within:ring-2 focus-within:ring-accent-200">
+      <div className="flex h-petal-l items-center gap-petal-2xs rounded-petal-2xs border-stroke-m border-neutral-600 bg-neutral-100 pr-petal-3xs pl-petal-xs focus-within:border-accent-500 focus-within:ring-2 focus-within:ring-accent-200">
         <Image src="/search.svg" alt="" width={24} height={24} draggable={false} />
         <input
           id={inputId}
