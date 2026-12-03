@@ -1,0 +1,34 @@
+{
+  "site": {
+    "name": "Dulces Pétalos",
+    "titleTemplate": "%s | {siteName}",
+    "description": "Catálogo de plantas de {siteName}."
+  },
+  "products": {
+    "title": "Catálogo de plantas",
+    "viewDetails": "Ver detalles de {name}",
+    "loading": "Cargando catálogo de plantas…",
+    "search": "Busca en nuestra tienda",
+    "clearSearch": "Limpiar búsqueda",
+    "clearFilters": "Limpiar filtros",
+    "emptyCatalog": "Todavía no hay productos.",
+    "noResults": "No se encontraron productos.",
+    "resultsCount": "{count, plural, =0 {No se encontraron productos.} one {Se encontró # producto.} other {Se encontraron # productos.}}",
+    "loadError": "No se pudo cargar el catálogo. Vuelve a intentarlo más tarde.",
+    "imageUnavailable": "Imagen no disponible",
+    "imageAlt": "Planta de {name}",
+    "imageAltWithBinomial": "Planta de {name} ({binomial})",
+    "detail": {
+      "breadcrumb": "Ruta de navegación",
+      "home": "Inicio",
+      "loading": "Cargando planta…",
+      "description": "{name} en {siteName}. Consulta su precio y cuidados.",
+      "loadError": "No se pudo cargar la planta. Vuelve a intentarlo más tarde.",
+      "notFound": "Planta no encontrada",
+      "backToCatalog": "Volver al catálogo",
+      "waterings": "{count, plural, =0 {No necesita riego semanal} one {Regar # vez por semana} other {Regar # veces por semana}}",
+      "fertilizer": "Fertilizar con {type, select, phosphorus {fósforo} nitrogen {nitrógeno} potassium {potasio} other {{type}}}",
+      "addToCart": "Añadir al carrito"
+    }
+  }
+}
