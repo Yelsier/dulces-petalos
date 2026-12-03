@@ -1,6 +1,17 @@
 import "server-only";
 
+import { fetchGet } from "./fetch-get";
 import { resolvePath } from "./resolve-path";
+
+function getApiUrl(path: string): URL {
+  const baseUrl = process.env.API_BASE_URL;
+
+  if (!baseUrl) {
+    throw new Error("API_BASE_URL is required.");
+  }
+
+  return new URL(path, baseUrl);
+}
 
 export async function getJson(
   path: string,
@@ -19,15 +30,7 @@ export async function getJson(
     return undefined;
   }
 
-  const baseUrl = process.env.API_BASE_URL;
-
-  if (!baseUrl) {
-    throw new Error("API_BASE_URL is required.");
-  }
-
-  const response = await fetch(new URL(resolvedPath, baseUrl), {
-    headers: { Accept: "application/json" },
-  });
+  const response = await fetchGet(getApiUrl(resolvedPath));
 
   if (allowNotFound && response.status === 404) {
     // Keep a missing resource distinct from a JSON null response.

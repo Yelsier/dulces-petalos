@@ -133,6 +133,15 @@ Other unsuccessful HTTP responses throw an `Error` whose message includes the
 status code. Data that violates a response or DTO contract produces a Valibot
 validation error.
 
+GET requests retry network failures, per-attempt timeouts, and HTTP 408, 429,
+500, 502, 503, and 504 responses up to twice (three attempts total). Each attempt
+has a 5-second timeout and uses a fresh abort signal to bypass React's fetch
+memoization; the existing product query cache still applies. Retries wait 250 ms
+and then 500 ms, respecting a longer `Retry-After` delay in seconds or HTTP-date
+format. If the requested delay exceeds 2 seconds, the request fails instead of
+retrying early or blocking a render for that long. Other HTTP errors, cancellations,
+invalid JSON, and contract validation failures are not retried.
+
 ## Tests and checks
 
 ```bash
