@@ -5,6 +5,7 @@ import { useState } from "react";
 import { t } from "@/literals";
 import { formatPrice } from "@/utils/format-price";
 import type { ProductDto } from "../product.dto";
+import { getProductImageAlt } from "../utils/product-image-alt";
 
 export function ProductCard({
   product,
@@ -25,6 +26,7 @@ export function ProductCard({
         <Heading className="font-heading text-h4 wrap-break-word">
           <Link
             href={`/products/${encodeURIComponent(product.id)}`}
+            title={t("products.viewDetails", { name })}
             className="after:absolute after:inset-0 after:z-1 after:rounded-petal-m focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent-600"
           >
             {name}
@@ -41,7 +43,7 @@ export function ProductCard({
         {failedImage !== imgUrl ? (
           <Image
             src={imgUrl}
-            alt={name}
+            alt={getProductImageAlt(product)}
             draggable={false}
             fill
             loading={loading}

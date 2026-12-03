@@ -6,11 +6,13 @@ import { useState } from "react";
 import { t } from "@/literals";
 
 import type { ProductDto } from "../product.dto";
+import { getProductImageAlt } from "../utils/product-image-alt";
 
 export function ProductDetailImage({
   name,
+  binomial,
   imgUrl,
-}: Pick<ProductDto, "name" | "imgUrl">) {
+}: Pick<ProductDto, "name" | "binomial" | "imgUrl">) {
   const [failedImage, setFailedImage] = useState<string>();
 
   return (
@@ -18,7 +20,7 @@ export function ProductDetailImage({
       {failedImage !== imgUrl ? (
         <Image
           src={imgUrl}
-          alt={name}
+          alt={getProductImageAlt({ name, binomial })}
           fill
           loading="eager"
           draggable={false}

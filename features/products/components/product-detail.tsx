@@ -27,7 +27,7 @@ export async function ProductDetail({
           {t("products.detail.loadError")}
         </p>
         <Button asChild>
-          <Link href="/">
+          <Link href="/" title={t("products.detail.backToCatalog")}>
             {t("products.detail.backToCatalog")}
           </Link>
         </Button>
@@ -48,7 +48,7 @@ export async function ProductDetail({
           <li>
             <Link
               href="/"
-
+              title={t("products.detail.backToCatalog")}
               className="rounded-sm hover:text-accent-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600"
             >
               {t("products.detail.home")}
@@ -66,7 +66,7 @@ export async function ProductDetail({
       </nav>
 
       <article className="grid items-start gap-y-petal-l md:grid-cols-2">
-        <ProductDetailImage name={name} imgUrl={product.imgUrl} />
+        <ProductDetailImage name={name} binomial={binomial} imgUrl={product.imgUrl} />
 
         <div className="min-w-0 space-y-petal-s md:pl-petal-l">
           <div className="space-y-petal-2xs">
