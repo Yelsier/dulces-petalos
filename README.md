@@ -49,9 +49,6 @@ Tailwind generates the utility classes used by components.
 Keep global CSS limited to design tokens, shared utilities, and base styles.
 Component styling and interaction states belong in the component's Tailwind
 classes. Use a colocated CSS Module only when utilities are insufficient.
-Buttons and product cards use explicit `:hover` variants to preserve their
-feedback even when the browser reports `(hover: none)`; movement still respects
-reduced-motion preferences. Button hover feedback excludes the active state.
 
 | Category | Definition | Example classes |
 | --- | --- | --- |

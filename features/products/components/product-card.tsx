@@ -48,7 +48,7 @@ export function ProductCard({
             fill
             loading={loading}
             sizes="(min-width: 1232px) 352px, (min-width: 1024px) calc(33.33vw - 59px), (min-width: 768px) calc(50vw - 60px), calc(100vw - 64px)"
-            className="object-cover transition-transform duration-400 ease-out motion-safe:group-[:hover]/product:scale-105 motion-reduce:transition-none"
+            className="object-cover transition-transform duration-400 ease-out motion-safe:group-hover/product:scale-105 motion-reduce:transition-none"
             onError={() => setFailedImage(imgUrl)}
           />
         ) : (
@@ -62,7 +62,7 @@ export function ProductCard({
         </span>
         <span
           aria-hidden="true"
-          className="absolute right-petal-2xs bottom-petal-2xs flex size-petal-l items-center justify-center rounded-petal-full bg-neutral-100 transition-[background-color,translate] duration-300 ease-out group-[:hover]/product:bg-accent-600 motion-safe:group-[:hover]/product:-translate-y-1 motion-reduce:transition-none"
+          className="absolute right-petal-2xs bottom-petal-2xs flex size-petal-l items-center justify-center rounded-petal-full bg-neutral-100 transition-[background-color,translate] duration-300 ease-out group-hover/product:bg-accent-600 motion-safe:group-hover/product:-translate-y-1 motion-reduce:transition-none"
         >
           <Image
             src="/arrow.svg"
@@ -70,7 +70,7 @@ export function ProductCard({
             draggable={false}
             width={24}
             height={24}
-            className="rotate-45 transition-[filter] duration-300 ease-out group-[:hover]/product:invert motion-reduce:transition-none"
+            className="rotate-45 transition-[filter] duration-300 ease-out group-hover/product:invert motion-reduce:transition-none"
           />
         </span>
       </div>
