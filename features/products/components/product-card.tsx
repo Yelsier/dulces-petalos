@@ -1,0 +1,71 @@
+import Image from "next/image";
+import { useState } from "react";
+
+import { t } from "@/literals";
+import { formatPrice } from "@/utils/format-price";
+import type { ProductDto } from "../product.dto";
+
+export function ProductCard({
+  product,
+  loading = "lazy",
+  headingLevel = 2,
+}: {
+  product: ProductDto;
+  loading?: "eager" | "lazy";
+  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
+}) {
+  const [failedImage, setFailedImage] = useState<string>();
+  const { name, binomial, imgUrl, price } = product;
+  const Heading = `h${headingLevel}` as const;
+
+  return (
+    <article className="relative flex h-full flex-col gap-petal-xs rounded-petal-m bg-neutral-100 p-petal-xs shadow-e1">
+      <div className="space-y-petal-2xs">
+        <Heading className="font-heading text-h4 wrap-break-word">
+          {name}
+        </Heading>
+        <div className="min-h-petal-s">
+          {binomial ? (
+            <p className="text-neutral-800 wrap-break-word">{binomial}</p>
+          ) : null}
+        </div>
+      </div>
+
+      <div className="relative mt-auto grid h-75 place-items-center overflow-hidden rounded-petal-s bg-neutral-200 shadow-e1">
+        {failedImage !== imgUrl ? (
+          <Image
+            src={imgUrl}
+            alt={name}
+            draggable={false}
+            fill
+            loading={loading}
+            sizes="(min-width: 1232px) 352px, (min-width: 1024px) calc(33.33vw - 59px), (min-width: 768px) calc(50vw - 60px), calc(100vw - 64px)"
+            className="object-cover"
+            onError={() => setFailedImage(imgUrl)}
+          />
+        ) : (
+          <span className="px-petal-xs text-center text-neutral-800">
+            {t("products.imageUnavailable")}
+          </span>
+        )}
+
+        <span className="absolute bottom-petal-2xs left-petal-2xs inline-flex min-h-petal-l items-center rounded-petal-full bg-neutral-100 px-petal-xs font-heading text-h6">
+          {formatPrice(price, "EUR")}
+        </span>
+        <span
+          aria-hidden="true"
+          className="absolute right-petal-2xs bottom-petal-2xs flex size-petal-l items-center justify-center rounded-petal-full bg-neutral-100"
+        >
+          <Image
+            src="/arrow.svg"
+            alt=""
+            draggable={false}
+            width={24}
+            height={24}
+            className="rotate-45"
+          />
+        </span>
+      </div>
+    </article>
+  );
+}
